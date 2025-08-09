@@ -1,0 +1,43 @@
+<div class="pomodoro-container">
+  <p-card>
+    <ng-template pTemplate="header">
+      <div class="header-container">
+        <p-selectButton
+          [options]="timerOptions"
+          [ngModel]="timerType()"
+          (ngModelChange)="changeTimerType($event)"
+          optionLabel="label"
+          optionValue="value"
+        ></p-selectButton>
+        <p-button
+          icon="pi pi-palette"
+          styleClass="p-button-rounded p-button-text"
+          (click)="themeService.toggleTheme()"
+        ></p-button>
+      </div>
+    </ng-template>
+
+    <div class="timer-display">
+      <span class="time">{{ formatTime(time()) }}</span>
+    </div>
+
+    <div class="controls">
+      <p-button
+        [label]="running() ? 'Stop' : 'Start'"
+        [icon]="running() ? 'pi pi-stop' : 'pi pi-play'"
+        styleClass="p-button-lg"
+        (click)="running() ? stopTimer() : startTimer()"
+      ></p-button>
+      <p-button
+        label="Reset"
+        icon="pi pi-refresh"
+        styleClass="p-button-lg p-button-secondary"
+        (click)="resetTimer()"
+      ></p-button>
+    </div>
+
+    <ng-template pTemplate="footer">
+      <p-progressBar [value]="progress()"></p-progressBar>
+    </ng-template>
+  </p-card>
+</div>
