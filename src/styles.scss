@@ -1,4 +1,16 @@
+@import "primeicons/primeicons.css";
+
 /* You can add global styles to this file, and also import other style files */
+
+html,
+body,
+app-root {
+  display: flex;
+  height: 100%;
+  width: 100%;
+  padding: 0rem;
+  margin: 0rem;
+}
 
 :root {
   --surface-ground: #f4f4f4;

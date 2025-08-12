@@ -10,10 +10,13 @@
           optionValue="value"
         ></p-selectButton>
         <p-button
-          icon="pi pi-palette"
-          styleClass="p-button-rounded p-button-text"
-          (click)="themeService.toggleTheme()"
-        ></p-button>
+          [icon]="isDark() ? 'pi pi-moon' : 'pi pi-sun'"
+          [rounded]="true"
+          [text]="true"
+          (click)="toggleTheme()"
+          ariaLabel="Toggle theme"
+        >
+        </p-button>
       </div>
     </ng-template>
 
@@ -37,7 +40,59 @@
     </div>
 
     <ng-template pTemplate="footer">
-      <p-progressBar [value]="progress()"></p-progressBar>
+      <div class="footer-content" style="display: grid; gap: 1rem">
+        <!-- Sound controls -->
+        <div class="sound-controls" style="display: grid; gap: 0.5rem">
+          <div style="display: flex; align-items: center; gap: 0.5rem">
+            <span>Sound</span>
+            <p-inputSwitch
+              [ngModel]="soundEnabled()"
+              (ngModelChange)="soundEnabled.set($event)"
+              ariaLabel="Enable sound"
+            ></p-inputSwitch>
+
+            <p-button
+              label="Test"
+              icon="pi pi-volume-up"
+              [disabled]="!soundEnabled()"
+              (click)="playAlarm()"
+            ></p-button>
+          </div>
+
+          <div style="display: flex; align-items: center; gap: 0.5rem">
+            <span style="min-width: 3rem">Vol</span>
+            <p-slider
+              [ngModel]="volume()"
+              (ngModelChange)="setVolume($event)"
+              [min]=0
+              [max]=100
+              style="width: 12rem"
+              [disabled]="!soundEnabled()"
+              ariaLabel="Volume"
+            ></p-slider>
+            <span style="width: 3rem; text-align: right"
+              >{{ volume() }}%</span
+            >
+          </div>
+
+          <!-- Hidden audio element used to play the alarm -->
+          <audio #alarm [src]="soundUrl()"></audio>
+        </div>
+
+        <!-- Progress bar with percentage -->
+        <div class="progress-bar-container">
+          <p-progressBar
+            [value]="progressPercent()"
+            [showValue]="false"
+            ariaLabel="Time progress"
+          ></p-progressBar>
+          <span
+            class="progress-text"
+            [style.color]="progressPercent() === 0 ? 'var(--text-color-secondary)' : 'var(--primary-color)'"
+            >{{ progressPercent() }}%</span
+          >
+        </div>
+      </div>
     </ng-template>
   </p-card>
 </div>
